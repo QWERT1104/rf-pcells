@@ -37,4 +37,3 @@ if __name__ == "__main__":
     args = parser.parse_args()
     names = json.loads(args.mapping.read_text(encoding="utf-8"))
     print("Mapped", configure(Path(__file__).parent, names, args.destination), "cells")
-

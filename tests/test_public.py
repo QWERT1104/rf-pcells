@@ -49,4 +49,3 @@ class Distribution(unittest.TestCase):
     def test_keep_private_copies_outside_checkout(self):
         with self.assertRaises(ValueError):
             configure(ROOT, MAPPING, ROOT / "local-copy")
-
