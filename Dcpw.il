@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: MIT
 ; Differential coplanar line with two slots in a rectangular reference plane.
-; Load this file, then call rfpInstallDcpw("YourScratchLib") to create RFP_Dcpw_v1/layout.
+; Call rfpInstallDifferentialCPW("YourScratchLib") to create RFP_DifferentialCPW_v1/layout.
 ; Parameters and defaults are declared in pcDefinePCell below.
 ; Layer names: AP, M1, M2, M3, M4, M5, M6, M7, M8, M9. Geometry only, without vias or extraction models.
 ; Check layer mapping and physical rules before use. See README.md for test coverage.
@@ -97,9 +97,17 @@ procedure(RfpDcpwV1CreateCdf(libName cellName)
   )
 )
 
+procedure(rfpInstallDifferentialCPW(libName)
+  RfpDcpwV1Install(libName "RFP_DifferentialCPW_v1")
+)
+
+; Original API for layouts and scripts using the short name.
 procedure(rfpInstallDcpw(libName)
-  let((lib cellName)
-    cellName = "RFP_Dcpw_v1"
+  RfpDcpwV1Install(libName "RFP_Dcpw_v1")
+)
+
+procedure(RfpDcpwV1Install(libName cellName)
+  let((lib)
     unless(stringp(libName) && strlen(libName) > 0
       error("Specify an existing writable library name.\n")
     )

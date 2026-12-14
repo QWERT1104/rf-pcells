@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: MIT
 ; Folded transformer with two M9 secondary sections and one AP section.
-; Load this file, then call rfpInstallFold3("YourScratchLib") to create RFP_Fold3_v1/layout.
+; Call rfpInstallFoldedXfmr3("YourScratchLib") to create RFP_FoldedXfmr3_v1/layout.
 ; Parameters and defaults are declared in pcDefinePCell below.
 ; Layer names: AP, M8, M9. Geometry only, without vias or extraction models.
 ; Check layer mapping and physical rules before use. See README.md for test coverage.
@@ -110,9 +110,17 @@ procedure(RfpFold3V1CreateCdf(libName cellName)
   )
 )
 
+procedure(rfpInstallFoldedXfmr3(libName)
+  RfpFold3V1Install(libName "RFP_FoldedXfmr3_v1")
+)
+
+; Original API for layouts and scripts using the short name.
 procedure(rfpInstallFold3(libName)
-  let((lib cellName)
-    cellName = "RFP_Fold3_v1"
+  RfpFold3V1Install(libName "RFP_Fold3_v1")
+)
+
+procedure(RfpFold3V1Install(libName cellName)
+  let((lib)
     unless(stringp(libName) && strlen(libName) > 0
       error("Specify an existing writable library name.\n")
     )

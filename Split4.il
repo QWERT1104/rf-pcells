@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: MIT
 ; Four-secondary tapered transformer with M8 and AP sections and a ground ring.
-; Load this file, then call rfpInstallSplit4("YourScratchLib") to create RFP_Split4_v1/layout.
+; Call rfpInstallSplitXfmr4Stacked("YourScratchLib") to create RFP_SplitXfmr4Stacked_v1/layout.
 ; Parameters and defaults are declared in pcDefinePCell below.
 ; Layer names: AP, M8, M9. Geometry only, without vias or extraction models.
 ; Check layer mapping and physical rules before use. See README.md for test coverage.
@@ -110,9 +110,17 @@ procedure(RfpSplit4V1CreateCdf(libName cellName)
   )
 )
 
+procedure(rfpInstallSplitXfmr4Stacked(libName)
+  RfpSplit4V1Install(libName "RFP_SplitXfmr4Stacked_v1")
+)
+
+; Original API for layouts and scripts using the short name.
 procedure(rfpInstallSplit4(libName)
-  let((lib cellName)
-    cellName = "RFP_Split4_v1"
+  RfpSplit4V1Install(libName "RFP_Split4_v1")
+)
+
+procedure(RfpSplit4V1Install(libName cellName)
+  let((lib)
     unless(stringp(libName) && strlen(libName) > 0
       error("Specify an existing writable library name.\n")
     )

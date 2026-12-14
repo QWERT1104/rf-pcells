@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: MIT
 ; Two-secondary transformer with a fixed primary window and an optional ground ring.
-; Load this file, then call rfpInstallSplit2("YourScratchLib") to create RFP_Split2_v1/layout.
+; Call rfpInstallSplitXfmr2("YourScratchLib") to create RFP_SplitXfmr2_v1/layout.
 ; Parameters and defaults are declared in pcDefinePCell below.
 ; Layer names: AP, M8, M9. Geometry only, without vias or extraction models.
 ; Check layer mapping and physical rules before use. See README.md for test coverage.
@@ -114,9 +114,17 @@ procedure(RfpSplit2V1CreateCdf(libName cellName)
   )
 )
 
+procedure(rfpInstallSplitXfmr2(libName)
+  RfpSplit2V1Install(libName "RFP_SplitXfmr2_v1")
+)
+
+; Original API for layouts and scripts using the short name.
 procedure(rfpInstallSplit2(libName)
-  let((lib cellName)
-    cellName = "RFP_Split2_v1"
+  RfpSplit2V1Install(libName "RFP_Split2_v1")
+)
+
+procedure(RfpSplit2V1Install(libName cellName)
+  let((lib)
     unless(stringp(libName) && strlen(libName) > 0
       error("Specify an existing writable library name.\n")
     )

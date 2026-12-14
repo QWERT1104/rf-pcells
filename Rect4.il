@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: MIT
 ; Rectangular magnetically tunable inductor with four secondary loops.
-; Load this file, then call rfpInstallRect4("YourScratchLib") to create RFP_Rect4_v1/layout.
+; Call rfpInstallRectangularTuned4("YourScratchLib") to create RFP_RectangularTuned4_v1/layout.
 ; Parameters and defaults are declared in pcDefinePCell below.
 ; Layer names: AP, M8, M9. Geometry only, without vias or extraction models.
 ; Check layer mapping and physical rules before use. See README.md for test coverage.
@@ -104,9 +104,17 @@ procedure(RfpRect4V1CreateCdf(libName cellName)
   )
 )
 
+procedure(rfpInstallRectangularTuned4(libName)
+  RfpRect4V1Install(libName "RFP_RectangularTuned4_v1")
+)
+
+; Original API for layouts and scripts using the short name.
 procedure(rfpInstallRect4(libName)
-  let((lib cellName)
-    cellName = "RFP_Rect4_v1"
+  RfpRect4V1Install(libName "RFP_Rect4_v1")
+)
+
+procedure(RfpRect4V1Install(libName cellName)
+  let((lib)
     unless(stringp(libName) && strlen(libName) > 0
       error("Specify an existing writable library name.\n")
     )

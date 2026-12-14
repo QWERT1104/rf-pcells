@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: MIT
 ; Three-secondary tapered transformer with selectable metals and a ground ring.
-; Load this file, then call rfpInstallSplit3("YourScratchLib") to create RFP_Split3_v1/layout.
+; Call rfpInstallSplitXfmr3("YourScratchLib") to create RFP_SplitXfmr3_v1/layout.
 ; Parameters and defaults are declared in pcDefinePCell below.
 ; Layer names: AP, M8, M9. Geometry only, without vias or extraction models.
 ; Check layer mapping and physical rules before use. See README.md for test coverage.
@@ -100,9 +100,17 @@ procedure(RfpSplit3V1CreateCdf(libName cellName)
   )
 )
 
+procedure(rfpInstallSplitXfmr3(libName)
+  RfpSplit3V1Install(libName "RFP_SplitXfmr3_v1")
+)
+
+; Original API for layouts and scripts using the short name.
 procedure(rfpInstallSplit3(libName)
-  let((lib cellName)
-    cellName = "RFP_Split3_v1"
+  RfpSplit3V1Install(libName "RFP_Split3_v1")
+)
+
+procedure(RfpSplit3V1Install(libName cellName)
+  let((lib)
     unless(stringp(libName) && strlen(libName) > 0
       error("Specify an existing writable library name.\n")
     )

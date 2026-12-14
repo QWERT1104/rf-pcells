@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: MIT
 ; Figure-eight primary with one mirrored secondary per lobe.
-; Load this file, then call rfpInstallEight1("YourScratchLib") to create RFP_Eight1_v1/layout.
+; Call rfpInstallFigure8Tuned1("YourScratchLib") to create RFP_Figure8Tuned1_v1/layout.
 ; Parameters and defaults are declared in pcDefinePCell below.
 ; Layer names: AP, M8, M9. Geometry only, without vias or extraction models.
 ; Check layer mapping and physical rules before use. See README.md for test coverage.
@@ -99,9 +99,17 @@ procedure(RfpEight1V1CreateCdf(libName cellName)
   )
 )
 
+procedure(rfpInstallFigure8Tuned1(libName)
+  RfpEight1V1Install(libName "RFP_Figure8Tuned1_v1")
+)
+
+; Original API for layouts and scripts using the short name.
 procedure(rfpInstallEight1(libName)
-  let((lib cellName)
-    cellName = "RFP_Eight1_v1"
+  RfpEight1V1Install(libName "RFP_Eight1_v1")
+)
+
+procedure(RfpEight1V1Install(libName cellName)
+  let((lib)
     unless(stringp(libName) && strlen(libName) > 0
       error("Specify an existing writable library name.\n")
     )

@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: MIT
 ; Marchand balun with an enclosing ground ring and a shared differential reference.
-; Load this file, then call rfpInstallMarchand("YourScratchLib") to create RFP_Marchand_v1/layout.
+; Call rfpInstallMarchandBalun("YourScratchLib") to create RFP_MarchandBalun_v1/layout.
 ; Parameters and defaults are declared in pcDefinePCell below.
 ; Layer names: AP, M8, M9. Geometry only, without vias or extraction models.
 ; Check layer mapping and physical rules before use. See README.md for test coverage.
@@ -77,9 +77,17 @@ procedure(RfpMarchandV1CreateCdf(libName cellName)
   )
 )
 
+procedure(rfpInstallMarchandBalun(libName)
+  RfpMarchandV1Install(libName "RFP_MarchandBalun_v1")
+)
+
+; Original API for layouts and scripts using the short name.
 procedure(rfpInstallMarchand(libName)
-  let((lib cellName)
-    cellName = "RFP_Marchand_v1"
+  RfpMarchandV1Install(libName "RFP_Marchand_v1")
+)
+
+procedure(RfpMarchandV1Install(libName cellName)
+  let((lib)
     unless(stringp(libName) && strlen(libName) > 0
       error("Specify an existing writable library name.\n")
     )

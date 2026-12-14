@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: MIT
 ; Folded transformer with independent winding dimensions and a reversible secondary.
-; Load this file, then call rfpInstallFold1("YourScratchLib") to create RFP_Fold1_v1/layout.
+; Call rfpInstallFoldedXfmr1("YourScratchLib") to create RFP_FoldedXfmr1_v1/layout.
 ; Parameters and defaults are declared in pcDefinePCell below.
 ; Layer names: AP, M8, M9. Geometry only, without vias or extraction models.
 ; Check layer mapping and physical rules before use. See README.md for test coverage.
@@ -105,9 +105,17 @@ procedure(RfpFold1V1CreateCdf(libName cellName)
   )
 )
 
+procedure(rfpInstallFoldedXfmr1(libName)
+  RfpFold1V1Install(libName "RFP_FoldedXfmr1_v1")
+)
+
+; Original API for layouts and scripts using the short name.
 procedure(rfpInstallFold1(libName)
-  let((lib cellName)
-    cellName = "RFP_Fold1_v1"
+  RfpFold1V1Install(libName "RFP_Fold1_v1")
+)
+
+procedure(RfpFold1V1Install(libName cellName)
+  let((lib)
     unless(stringp(libName) && strlen(libName) > 0
       error("Specify an existing writable library name.\n")
     )

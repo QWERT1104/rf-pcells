@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: MIT
 ; Differential coupled lines with independent signal layers and two side references.
-; Load this file, then call rfpInstallLange("YourScratchLib") to create RFP_Lange_v1/layout.
+; Call rfpInstallDifferentialLange("YourScratchLib") to create RFP_DifferentialLange_v1/layout.
 ; Parameters and defaults are declared in pcDefinePCell below.
 ; Layer names: AP, M8, M9. Geometry only, without vias or extraction models.
 ; Check layer mapping and physical rules before use. See README.md for test coverage.
@@ -114,9 +114,17 @@ procedure(RfpLangeV1CreateCdf(libName cellName)
   )
 )
 
+procedure(rfpInstallDifferentialLange(libName)
+  RfpLangeV1Install(libName "RFP_DifferentialLange_v1")
+)
+
+; Original API for layouts and scripts using the short name.
 procedure(rfpInstallLange(libName)
-  let((lib cellName)
-    cellName = "RFP_Lange_v1"
+  RfpLangeV1Install(libName "RFP_Lange_v1")
+)
+
+procedure(RfpLangeV1Install(libName cellName)
+  let((lib)
     unless(stringp(libName) && strlen(libName) > 0
       error("Specify an existing writable library name.\n")
     )

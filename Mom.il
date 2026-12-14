@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: MIT
 ; Interdigitated two-terminal capacitor. The finger count is per plate.
-; Load this file, then call rfpInstallMom("YourScratchLib") to create RFP_Mom_v1/layout.
+; Call rfpInstallMomCapacitor("YourScratchLib") to create RFP_MomCapacitor_v1/layout.
 ; Parameters and defaults are declared in pcDefinePCell below.
 ; Layer names: M8. Geometry only, without vias or extraction models.
 ; Check layer mapping and physical rules before use. See README.md for test coverage.
@@ -58,9 +58,17 @@ procedure(RfpMomV1CreateCdf(libName cellName)
   )
 )
 
+procedure(rfpInstallMomCapacitor(libName)
+  RfpMomV1Install(libName "RFP_MomCapacitor_v1")
+)
+
+; Original API for layouts and scripts using the short name.
 procedure(rfpInstallMom(libName)
-  let((lib cellName)
-    cellName = "RFP_Mom_v1"
+  RfpMomV1Install(libName "RFP_Mom_v1")
+)
+
+procedure(RfpMomV1Install(libName cellName)
+  let((lib)
     unless(stringp(libName) && strlen(libName) > 0
       error("Specify an existing writable library name.\n")
     )
